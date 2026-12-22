@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.19 — 2026-12-21
+
+- Revise resource investment wording and explain that the in-person discount applies to the main book first and the required workbooks when needed.
+
 ## 1.5.18 — 2026-12-21
 
 - Clarify that participants purchase the main book first, with advance notice before the companion workbooks are needed, and update in-person purchase information.
