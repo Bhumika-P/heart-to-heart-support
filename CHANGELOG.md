@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.20 — 2026-12-22
+
+- Set the schedule page meeting fee to $5, require the main book at the first meeting, and remove the purchase-discount paragraph.
+
 ## 1.5.19 — 2026-12-21
 
 - Revise resource investment wording and explain that the in-person discount applies to the main book first and the required workbooks when needed.
