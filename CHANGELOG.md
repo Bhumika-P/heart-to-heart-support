@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.12 — 2026-12-21
+
+- Simplify the Find Your Next Session introduction to the requested support-group wording.
+
 ## 1.5.11 — 2026-10-26
 
 - Fill both welcome hearts with matching #C5A46B gold and thicken their burgundy outlines.
