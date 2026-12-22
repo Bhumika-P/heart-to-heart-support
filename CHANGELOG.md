@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.21 — 2026-12-22
+
+- Clarify that the $5 attendance fee applies to each support group meeting.
+
 ## 1.5.20 — 2026-12-22
 
 - Set the schedule page meeting fee to $5, require the main book at the first meeting, and remove the purchase-discount paragraph.
