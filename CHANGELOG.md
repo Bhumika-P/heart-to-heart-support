@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.16 — 2026-12-21
+
+- Connect the Group 1 and Group 2 filters to their separate evening meetings and show matching session titles.
+- Add the Required Books box with first-meeting purchase information and the online bookstore link.
+
 ## 1.5.15 — 2026-12-21
 
 - Rename the session filters to ALL SESSIONS, GROUP 1, and GROUP 2, and the evening session heading to EVENING SESSION GROUP 1.
