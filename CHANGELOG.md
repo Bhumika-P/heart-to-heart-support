@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.26 — 2026-12-22
+
+- State the $5 fee for each meeting in the FAQ and link the meeting schedule answer to the Group Sessions page.
+
 ## 1.5.25 — 2026-12-22
 
 - Update the participant notice to 6-8 participants and bold Required Books and Workbooks in the parenthetical reference.
