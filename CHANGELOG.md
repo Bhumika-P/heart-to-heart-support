@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.25 — 2026-12-22
+
+- Update the participant notice to 6-8 participants and bold Required Books and Workbooks in the parenthetical reference.
+
 ## 1.5.24 — 2026-12-22
 
 - Update the schedule introduction with the $5 fee for each meeting and the requested education and spiritual healing wording.
