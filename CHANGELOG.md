@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.23 — 2026-12-22
+
+- Restore no-fee attendance wording, add the six-participant notice, and restore the requested book purchase information.
+- Show dashes for both admin Session choices and refer to evening sessions in the meeting schedule FAQ.
+
 ## 1.5.22 — 2026-12-22
 
 - Add the reference to Required Books and Workbooks after the meeting materials introduction.
