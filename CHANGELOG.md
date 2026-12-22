@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.13 — 2026-12-21
+
+- Put the session introduction on two lines and simplify the event-subscription description to refer to session details.
+
 ## 1.5.12 — 2026-12-21
 
 - Simplify the Find Your Next Session introduction to the requested support-group wording.
