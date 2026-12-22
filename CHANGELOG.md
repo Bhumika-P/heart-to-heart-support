@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.22 — 2026-12-22
+
+- Add the reference to Required Books and Workbooks after the meeting materials introduction.
+
 ## 1.5.21 — 2026-12-22
 
 - Clarify that the $5 attendance fee applies to each support group meeting.
