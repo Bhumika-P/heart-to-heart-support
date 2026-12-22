@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.24 — 2026-12-22
+
+- Update the schedule introduction with the $5 fee for each meeting and the requested education and spiritual healing wording.
+
 ## 1.5.23 — 2026-12-22
 
 - Restore no-fee attendance wording, add the six-participant notice, and restore the requested book purchase information.
