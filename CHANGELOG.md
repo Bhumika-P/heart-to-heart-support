@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.15 — 2026-12-21
+
+- Rename the session filters to ALL SESSIONS, GROUP 1, and GROUP 2, and the evening session heading to EVENING SESSION GROUP 1.
+
 ## 1.5.14 — 2026-12-21
 
 - Replace the session fee section with Meeting Fees & Required Materials: attendance is free, and the book plus two accompanying workbooks are required.
