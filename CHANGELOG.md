@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.18 — 2026-12-21
+
+- Clarify that participants purchase the main book first, with advance notice before the companion workbooks are needed, and update in-person purchase information.
+
 ## 1.5.17 — 2026-12-21
 
 - Shorten the meeting materials introduction and use a single Required Books and Workbooks heading in the books box.
