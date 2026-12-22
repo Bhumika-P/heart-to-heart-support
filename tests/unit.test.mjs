@@ -47,7 +47,8 @@ test('one calendar-week invitation groups both sessions and preserves local time
  assert.equal(invitationDue(groups[0],{...active,status:'unsubscribed'},groups[0].dueAt),false);
  assert.equal(invitationDue(groups[0],active,groups[0].dueAt+86400000),false);
  const body=invitationMail(groups[0],'https://example.test/unsubscribe');
- for(const text of ['MORNING SESSION','EVENING SESSION','10:00 AM','6:00 PM','RSVPs are open.','$10','Book costs are separate','sponsorship','schedule.html','example.test/unsubscribe','separate 24-hour'])assert.ok(body.includes(text),text);
+ for(const text of ['MORNING SESSION','EVENING SESSION','10:00 AM','6:00 PM','RSVPs are open.','There is no fee to attend','Start at Start to Finish Strong','two accompanying workbooks','sponsorship','schedule.html','example.test/unsubscribe','separate 24-hour'])assert.ok(body.includes(text),text);
+ assert.doesNotMatch(body,/\$10/);
  const missing=invitationMail(meetingGroups({morning},0)[0],'unsubscribe');assert.ok(missing.includes('No session has been published'));
 });
 test('subscription management links are opaque, validated, and kept in URL fragments',()=>{
@@ -69,7 +70,9 @@ test('reminders require opt-in, remain within the send window, and stop once sen
 test('confirmation and reminder include the selected session and contact information',()=>{
  const event={name:'Morning meeting',startAt:Date.UTC(2030,0,1,16),endAt:Date.UTC(2030,0,1,18),timezone:'America/Chicago',locationTitle:'Community Room',address:'123 Example Street'};
  const confirmation=participantMail({reminderOptIn:true},event);
- for(const phrase of ['Morning meeting','10:00 AM','12:00 PM','Community Room','123 Example Street','$10','hthlifecoaching@gmail.com','schedule.html','requested a reminder'])assert.ok(confirmation.includes(phrase),phrase);
+ for(const phrase of ['Morning meeting','10:00 AM','12:00 PM','Community Room','123 Example Street','There is no fee to attend','Start at Start to Finish Strong','two accompanying workbooks','hthlifecoaching@gmail.com','schedule.html','requested a reminder'])assert.ok(confirmation.includes(phrase),phrase);
+ assert.doesNotMatch(confirmation,/\$10/);
+ assert.doesNotMatch(participantMail({},event,true),/\$10/);
  assert.ok(!participantMail({reminderOptIn:false},event).includes('requested a reminder'));
  assert.ok(participantMail({},event,true).includes('requested reminder'));
 });

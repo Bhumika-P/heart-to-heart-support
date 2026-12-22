@@ -1,3 +1,4 @@
+import {meetingMaterialsNotice} from './meeting-materials.js';
 import {DateTime} from 'luxon';
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {sessionDetails} from './participant-mail.js';
@@ -39,7 +40,7 @@ export function invitationMail(group,unsubscribeUrl){
     const sessions=group.sessions.filter(event=>event.session===kind);
     return `${kind==='morning'?'MORNING':'EVENING'} SESSION\n${sessions.length?sessions.map(event=>`${sessionDetails(event)}\n${event.description}\n${event.rsvpOpen?'RSVPs are open.':'RSVPs are currently closed; check the schedule for updates.'}`).join('\n\n'):'No session has been published for this date. Check the schedule for updates.'}`;
   });
-  return `Your next Heart to Heart support group meeting is coming up in one week. You receive this invitation because you subscribed to upcoming-event emails.\n\n${sections.join('\n\n')}\n\nMorning and evening sessions offer identical teachings. Choose the session that works for you and reserve your place:\n${scheduleUrl}\n\nSESSION FEE & SPONSORSHIP\nA $10 fee is required each time you attend a session. This helps cover room rental, setup, and other support-group expenses. Book costs are separate. If you need help covering session fees or book costs, please contact Sherée privately about sponsorship assistance.\n\nQuestions: hthlifecoaching@gmail.com or https://support.hearttoheartlifecoaching.com/contact.html\n\nThis subscription does not reserve a place or enable the separate 24-hour RSVP reminder.\nUnsubscribe from upcoming-event emails:\n${unsubscribeUrl}`;
+  return `Your next Heart to Heart support group meeting is coming up in one week. You receive this invitation because you subscribed to upcoming-event emails.\n\n${sections.join('\n\n')}\n\nMorning and evening sessions offer identical teachings. Choose the session that works for you and reserve your place:\n${scheduleUrl}\n\nMEETING FEES & REQUIRED MATERIALS\n${meetingMaterialsNotice}\n\nQuestions: hthlifecoaching@gmail.com or https://support.hearttoheartlifecoaching.com/contact.html\n\nThis subscription does not reserve a place or enable the separate 24-hour RSVP reminder.\nUnsubscribe from upcoming-event emails:\n${unsubscribeUrl}`;
 }
 
 export function subscriptionService(db,notify,clock=Date.now){
@@ -53,7 +54,7 @@ export function subscriptionService(db,notify,clock=Date.now){
     });
     const record=result.snapshot.val();
     if(!record||record.status!=='pending')return;
-    const body=`Please confirm that you want upcoming-event emails from Heart to Heart. You will receive an invitation about one week before each meeting date, with morning and evening session details and an RSVP link.\n\nConfirm your subscription (link expires in 7 days):\n${subscriptionLink('confirm',key,record.confirmationToken)}\n\nA $10 fee is required each time you attend a session; book costs are separate. Contact Sherée privately if you need sponsorship assistance.\n\nIf you did not request this, ignore this email or cancel the request:\n${subscriptionLink('unsubscribe',key,record.unsubscribeToken)}\n\nFuture meetings: ${scheduleUrl}`;
+    const body=`Please confirm that you want upcoming-event emails from Heart to Heart. You will receive an invitation about one week before each meeting date, with morning and evening session details and an RSVP link.\n\nConfirm your subscription (link expires in 7 days):\n${subscriptionLink('confirm',key,record.confirmationToken)}\n\n${meetingMaterialsNotice}\n\nIf you did not request this, ignore this email or cancel the request:\n${subscriptionLink('unsubscribe',key,record.unsubscribeToken)}\n\nFuture meetings: ${scheduleUrl}`;
     return await notify(path,'Confirm your Heart to Heart event reminders',body,undefined,record.email,'confirmationDelivery');
   }
   async function confirm(token){

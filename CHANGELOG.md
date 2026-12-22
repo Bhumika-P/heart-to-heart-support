@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.14 — 2026-12-21
+
+- Replace the session fee section with Meeting Fees & Required Materials: attendance is free, and the book plus two accompanying workbooks are required.
+- Align the FAQ, support-group details, subscription form, and automated email notices with the no-fee policy and book sponsorship information.
+
 ## 1.5.13 — 2026-12-21
 
 - Put the session introduction on two lines and simplify the event-subscription description to refer to session details.

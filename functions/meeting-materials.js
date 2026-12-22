@@ -1,0 +1,2 @@
+// Shared policy for RSVP, reminder, and subscription emails.
+export const meetingMaterialsNotice="There is no fee to attend our support group meetings. Each participant is required to purchase the book Start at Start to Finish Strong and the two accompanying workbooks. These resources are a one-time investment in your personal healing and growth and will be incorporated into our teachings, discussions, and personal reflection exercises. If you need help covering book costs, please contact Sherée privately about sponsorship assistance.";
