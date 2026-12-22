@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.17 — 2026-12-21
+
+- Shorten the meeting materials introduction and use a single Required Books and Workbooks heading in the books box.
+
 ## 1.5.16 — 2026-12-21
 
 - Connect the Group 1 and Group 2 filters to their separate evening meetings and show matching session titles.
