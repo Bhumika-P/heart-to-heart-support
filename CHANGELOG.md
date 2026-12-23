@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.30 — 2026-12-23
+
+- Update Hope & Healing wording, capacity guidance, and book purchase information.
+- Add afternoon Groups 1 and 2 on the left, show evening Groups 3 and 4 on the right, and add matching filter buttons.
+- Preserve existing meeting IDs and RSVP records; unconfigured groups show dates pending with enrollment closed.
+
 ## 1.5.29 — 2026-12-23
 
 - Revise the faith-centered meeting description, rename the all-groups filter, and show Hope & Healing evening group titles.

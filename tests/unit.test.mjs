@@ -144,3 +144,35 @@ test('capacity count handles an empty local transaction cache before server retr
  const result=await reserveRsvp(db,'session','new',{email:'new@example.test'});
  assert.equal(result.accepted,true);assert.equal(result.enrolledCount,2);assert.equal(publishedCount,3);
 });
+
+test('four Hope & Healing groups preserve legacy evening reservations and filter afternoon groups separately',async()=>{
+ const {sessionGroups,eventGroup,groupTitle,matchesSessionFilter}=await import('../assets/js/session-groups.js');
+ assert.deepEqual(sessionGroups.map(g=>g.id),['group1','group2','group3','group4']);
+ const legacy1={id:'original-one',name:'Evening Session Group 1',session:'evening'};
+ const legacy2={id:'original-two',name:'Evening Session Group 2',session:'evening'};
+ const afternoon={id:'new-afternoon',name:'Hope & Healing – Afternoon Group 1',session:'evening'};
+ assert.equal(eventGroup(legacy1),'group3');assert.equal(eventGroup(legacy2),'group4');
+ assert.equal(eventGroup(afternoon),'group1');
+ assert.equal(groupTitle('group2'),'Hope & Healing – Afternoon Group 2');
+ assert.equal(eventGroup({name:'Evening Session Group 3',session:'evening'}),'group3');
+ assert.equal(eventGroup({name:'Evening Session Group 4',session:'evening'}),'group4');
+ assert.deepEqual([legacy1,legacy2,afternoon].filter(e=>matchesSessionFilter(e,'group1')).map(e=>e.id),['new-afternoon']);
+ assert.deepEqual([legacy1,legacy2,afternoon].filter(e=>matchesSessionFilter(e,'group3')).map(e=>e.id),['original-one']);
+});
+
+test('four-group layout puts afternoons left, evenings right, and keeps unconfigured cards closed',async()=>{
+ const helpers=await import('../assets/js/session-groups.js');
+ const source=await readFile(new URL('../assets/js/schedule.js',import.meta.url),'utf8');
+ const render=source.slice(source.indexOf('function render(){'),source.indexOf('if(backendReady)onValue'));
+ function el(tag,text,cls){return {tag,text,cls,dataset:{},children:[],append(...items){this.children.push(...items)},replaceChildren(){this.children=[]},setAttribute(){}};}
+ const list=el('div'),notice={},document={querySelector(){return null},querySelectorAll(){return []}};
+ const events=[{id:'original',name:'Evening Session Group 3',session:'evening',rsvpOpen:true}];
+ const selected=[];
+ function check(filter){Function('events','filter','list','notice','document','el','eventTime','action','openRsvp',...Object.keys(helpers),render+';render();')(events,filter,list,notice,document,el,()=>'',(label,handler)=>({tag:'button',handler}),e=>selected.push(e.id),...Object.values(helpers));}
+ check('all');assert.deepEqual(list.children.map(c=>c.dataset.period),['afternoon','evening']);
+ assert.deepEqual(list.children[0].children.map(g=>g.dataset.group),['group1','group2']);
+ assert.deepEqual(list.children[1].children.map(g=>g.dataset.group),['group3','group4']);
+ for(const group of list.children[0].children)assert.equal(group.children[0].children.filter(n=>n.tag==='button').length,0);
+ list.children[1].children[0].children[0].children.find(n=>n.tag==='button').handler();assert.deepEqual(selected,['original']);
+ check('group4');assert.equal(list.children.length,1);assert.equal(list.children[0].dataset.period,'evening');assert.equal(list.children[0].children[0].dataset.group,'group4');
+});
