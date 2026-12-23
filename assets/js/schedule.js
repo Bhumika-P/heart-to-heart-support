@@ -10,7 +10,7 @@ function eventGroup(event){
 }
 function sessionTitle(event){
   const group=eventGroup(event);
-  return group?`Evening Session Group ${group==='group1'?'1':'2'}`:event.name;
+  return group?`Hope & Healing – Evening Group ${group==='group1'?'1':'2'}`:event.name;
 }
 function render(){
   for(const kind of ['morning','evening']){const upcoming=events.find(e=>e.session===kind);const next=document.querySelector(`[data-next="${kind}"]`);if(next)next.textContent=upcoming?eventTime(upcoming):'Every two weeks · See upcoming dates';}
@@ -22,7 +22,7 @@ function render(){
   for(const group of ['group1','group2']){
     if(!shown.some(event=>eventGroup(event)===group))continue;
     const column=el('div',undefined,'session-column');column.dataset.group=group;
-    column.setAttribute('role','group');column.setAttribute('aria-label',group==='group1'?'Evening Session Group 1':'Evening Session Group 2');
+    column.setAttribute('role','group');column.setAttribute('aria-label',group==='group1'?'Hope & Healing – Evening Group 1':'Hope & Healing – Evening Group 2');
     columns.set(group,column);list.append(column);
   }
   for(const event of shown){

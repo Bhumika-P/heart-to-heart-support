@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.29 — 2026-12-23
+
+- Revise the faith-centered meeting description, rename the all-groups filter, and show Hope & Healing evening group titles.
+
 ## 1.5.28 — 2026-12-22
 
 - Enforce eight unique email reservations per session with an atomic server transaction, preserving repeat registrations and separate session limits.
