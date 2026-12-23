@@ -27,7 +27,7 @@ function render(){
   }
   for(const event of shown){
     const card=el('article',undefined,'event-card');card.append(el('p',eventGroup(event)?sessionTitle(event).toUpperCase():`${event.session} session`.toUpperCase(),'eyebrow'),el('h2',sessionTitle(event)),el('p',eventTime(event),'event-date'),el('p',`${event.locationTitle}\n${event.address}`,'event-location'),el('p',event.description));
-    if(event.rsvpOpen)card.append(action('RSVP for This Session',()=>openRsvp(event),'button'));else card.append(el('p','RSVPs are currently closed.','badge'));
+    if((event.enrolledCount||0)>=8)card.append(el('p','Session full — RSVP enrollment closed (8 participants).','badge'));else if(event.rsvpOpen)card.append(action('RSVP for This Session',()=>openRsvp(event),'button'));else card.append(el('p','RSVPs are currently closed.','badge'));
     (columns.get(eventGroup(event))||list).append(card);
   }
 }

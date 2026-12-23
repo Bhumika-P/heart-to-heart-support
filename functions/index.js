@@ -4,6 +4,7 @@ import {onCall,HttpsError} from 'firebase-functions/v2/https';
 import {onSchedule} from 'firebase-functions/v2/scheduler';
 import {participantMail,reminderDue} from './participant-mail.js';
 import {contactMail} from './contact-email.js';
+import {reserveRsvp} from './rsvp-capacity.js';
 import {subscriptionService,parseSubscriptionToken} from './event-subscriptions.js';
 import {onInit} from 'firebase-functions/v2/core';
 import {defineSecret,defineString} from 'firebase-functions/params';
@@ -68,7 +69,7 @@ export const saveEvent=onCall(options,async request=>{
       // Returning null lets the server retry with the current record.
       if(!old)return null;
       if(old.updatedAt!==data.updatedAt)return;
-      return {...event,createdAt:old.createdAt,updatedAt:Date.now(),seriesId:old.seriesId||key};
+      return {...event,enrolledCount:old.enrolledCount||0,createdAt:old.createdAt,updatedAt:Date.now(),seriesId:old.seriesId||key};
     });if(!result.committed||!result.snapshot.exists())throw new HttpsError('aborted','This event changed or was deleted. Reload it before saving.');
     return {ids:[key]};
   }
@@ -88,9 +89,10 @@ export const submitRsvp=onCall({...options,secrets:[smtp]},async request=>{
   if(!event||!event.rsvpOpen||event.startAt<=Date.now())throw new HttpsError('failed-precondition','This session is no longer accepting RSVPs. Please choose another session.');
   const key=hash(data.email),path=`rsvps/${data.eventId}/${key}`;
   const record={name:data.name,email:data.email,reminderOptIn:data.reminderOptIn,createdAt:Date.now(),delivery:{status:'pending',at:Date.now()}};
-  const result=await db.ref(path).transaction(old=>old?undefined:record);
+  const result=await reserveRsvp(db,data.eventId,key,record);
+  if(!result.accepted)throw new HttpsError('resource-exhausted','This session is full. Enrollment is closed after 8 participants. Please choose another session or contact Sherée.');
   // A repeat never overwrites someone else's name or reveals whether they registered.
-  if(result.committed)await Promise.all([
+  if(result.created)await Promise.all([
     notify(path,`Session RSVP: ${event.name}`,rsvpMail(record,event),data.email),
     notify(path,'Your session reservation',participantMail(record,event),mailTo.value(),record.email,'confirmationDelivery')
   ]);

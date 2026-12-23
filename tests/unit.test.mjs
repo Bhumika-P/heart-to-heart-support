@@ -103,3 +103,44 @@ test('legacy page redirects preserve RSVP filters and opaque subscription fragme
   assert.equal(destination,'https://support.hearttoheartlifecoaching.com'+path+search+hash);
  }
 });
+
+test('session capacity accepts eight unique emails, rejects overflow, and keeps sessions separate',async()=>{
+  const {reserveRsvp}=await import('../functions/rsvp-capacity.js');
+  const data={'events/first':{name:'First'},'events/second':{name:'Second'}},queues=new Map();
+  const db={ref(path){return {transaction(update){
+    const result=(queues.get(path)||Promise.resolve()).then(()=>{
+      const next=update(structuredClone(data[path]??null));
+      const committed=next!==undefined;
+      if(committed)data[path]=structuredClone(next);
+      const snapshot=structuredClone(data[path]??null);
+      return {committed,snapshot:{val:()=>snapshot}};
+    });
+    queues.set(path,result.then(()=>{}));return result;
+  }}}};
+  const record={email:'one@example.test',name:'Original name'};
+  const first=await reserveRsvp(db,'first','one',record);assert.equal(first.created,true);
+  const duplicate=await reserveRsvp(db,'first','one',{...record,name:'Changed'});
+  assert.equal(duplicate.accepted,true);assert.equal(duplicate.created,false);
+  assert.equal(data['rsvps/first'].one.name,'Original name');
+  const competing=await Promise.all(Array.from({length:12},(_,i)=>reserveRsvp(db,'first',`person${i}`,{email:`person${i}@example.test`})));
+  assert.equal(competing.filter(r=>r.created).length,7);
+  assert.equal(competing.filter(r=>!r.accepted).length,5);
+  assert.equal(Object.keys(data['rsvps/first']).length,8);
+  assert.equal(data['events/first'].enrolledCount,8);
+  assert.equal((await reserveRsvp(db,'first','one',record)).accepted,true);
+  assert.equal((await reserveRsvp(db,'second','one',record)).created,true);
+  assert.equal(data['events/second'].enrolledCount,1);
+});
+
+test('capacity count handles an empty local transaction cache before server retry',async()=>{
+ const {reserveRsvp}=await import('../functions/rsvp-capacity.js');
+ let publishedCount;
+ const db={ref(path){return {async transaction(update){
+   const initial=update(null);assert.notEqual(initial,undefined,'allow the server to retry a cold-cache transaction');
+   const current=path.startsWith('events/')?{name:'Existing',enrolledCount:3}:{previous:{email:'previous@example.test'}};
+   const next=update(current);if(path.startsWith('events/'))publishedCount=next.enrolledCount;
+   return {committed:true,snapshot:{val:()=>next}};
+ }}}};
+ const result=await reserveRsvp(db,'session','new',{email:'new@example.test'});
+ assert.equal(result.accepted,true);assert.equal(result.enrolledCount,2);assert.equal(publishedCount,3);
+});

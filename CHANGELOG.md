@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.28 — 2026-12-22
+
+- Enforce eight unique email reservations per session with an atomic server transaction, preserving repeat registrations and separate session limits.
+- Display a full-session notice instead of the RSVP button at capacity and preserve enrollment counts when administrators edit meetings.
+
 ## 1.5.27 — 2026-12-22
 
 - Use plural support groups in the schedule introduction.
