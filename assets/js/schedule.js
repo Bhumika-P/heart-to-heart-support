@@ -18,10 +18,17 @@ function render(){
   document.querySelectorAll('[data-filter]').forEach(button=>{button.classList.toggle('active',button.dataset.filter===filter);button.setAttribute('aria-pressed',String(button.dataset.filter===filter));});
   const shown=events.filter(e=>filter==='all'||e.session===filter||eventGroup(e)===filter);list.replaceChildren();notice.textContent='';
   if(!shown.length){const panel=el('div',undefined,'empty-state');panel.append(el('h2','New sessions are on their way'),el('p','There are no published upcoming sessions in this view. Please check back soon or contact Sherée with a question.'));const link=el('a','Contact Sherée');link.href='/contact/';panel.append(link);list.append(panel);return;}
+  const columns=new Map();
+  for(const group of ['group1','group2']){
+    if(!shown.some(event=>eventGroup(event)===group))continue;
+    const column=el('div',undefined,'session-column');column.dataset.group=group;
+    column.setAttribute('role','group');column.setAttribute('aria-label',group==='group1'?'Evening Session Group 1':'Evening Session Group 2');
+    columns.set(group,column);list.append(column);
+  }
   for(const event of shown){
     const card=el('article',undefined,'event-card');card.append(el('p',eventGroup(event)?sessionTitle(event).toUpperCase():`${event.session} session`.toUpperCase(),'eyebrow'),el('h2',sessionTitle(event)),el('p',eventTime(event),'event-date'),el('p',`${event.locationTitle}\n${event.address}`,'event-location'),el('p',event.description));
     if(event.rsvpOpen)card.append(action('RSVP for This Session',()=>openRsvp(event),'button'));else card.append(el('p','RSVPs are currently closed.','badge'));
-    list.append(card);
+    (columns.get(eventGroup(event))||list).append(card);
   }
 }
 if(backendReady)onValue(ref(db,'events'),snapshot=>{events=Object.entries(snapshot.val()||{}).map(([id,event])=>({id,...event})).filter(e=>e.startAt>Date.now()).sort((a,b)=>a.startAt-b.startAt);render();},()=>{if(notice){notice.textContent='We couldn’t load the schedule. Please try again later.';notice.classList.add('error');}});

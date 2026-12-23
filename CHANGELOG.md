@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.27 — 2026-12-22
+
+- Use plural support groups in the schedule introduction.
+- Keep Group 1 session cards in the left column and Group 2 in the right, stacking groups on small screens.
+
 ## 1.5.26 — 2026-12-22
 
 - State the $5 fee for each meeting in the FAQ and link the meeting schedule answer to the Group Sessions page.
