@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.31 — 2026-12-23
+
+- Arrange Groups 1–4 in four stacked rows.
+- Show dates pending and enrollment not open yet for Group 4 while it is closed.
+
 ## 1.5.30 — 2026-12-23
 
 - Update Hope & Healing wording, capacity guidance, and book purchase information.

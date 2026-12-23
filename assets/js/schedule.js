@@ -12,13 +12,6 @@ function render(){
   const shown=events.filter(event=>matchesSessionFilter(event,filter));list.replaceChildren();notice.textContent='';
   const groups=sessionGroups.filter(group=>filter==='all'||filter===group.id||(filter==='evening'&&group.period==='evening')||shown.some(event=>eventGroup(event)===group.id));
   if(!shown.length&&!groups.length){const panel=el('div',undefined,'empty-state');panel.append(el('h2','New sessions are on their way'),el('p','There are no published upcoming sessions in this view. Please check back soon or contact Sherée with a question.'));const link=el('a','Contact Sherée');link.href='/contact/';panel.append(link);list.append(panel);return;}
-  const columns=new Map();
-  for(const period of ['afternoon','evening']){
-    if(!groups.some(group=>group.period===period))continue;
-    const column=el('div',undefined,'session-column');column.dataset.period=period;
-    column.setAttribute('role','group');column.setAttribute('aria-label',period==='afternoon'?'Afternoon groups':'Evening groups');
-    columns.set(period,column);list.append(column);
-  }
   function eventCard(event){
     const card=el('article',undefined,'event-card');card.append(el('p',sessionTitle(event).toUpperCase(),'eyebrow'),el('h2',sessionTitle(event)),el('p',eventTime(event),'event-date'),el('p',`${event.locationTitle}\n${event.address}`,'event-location'),el('p',event.description));
     if((event.enrolledCount||0)>=8)card.append(el('p','Session full — RSVP enrollment closed (8 participants).','badge'));else if(event.rsvpOpen)card.append(action('RSVP for This Session',()=>openRsvp(event),'button'));else card.append(el('p','RSVPs are currently closed.','badge'));
@@ -28,11 +21,12 @@ function render(){
     const groupEvents=shown.filter(event=>eventGroup(event)===group.id);
     const section=el('div',undefined,'session-group');section.dataset.group=group.id;
     section.setAttribute('role','group');section.setAttribute('aria-label',groupTitle(group.id));
-    if(groupEvents.length)for(const event of groupEvents)section.append(eventCard(event));
+    const awaitingDetails=group.id==='group4'&&groupEvents.every(event=>!event.rsvpOpen);
+    if(groupEvents.length&&!awaitingDetails)for(const event of groupEvents)section.append(eventCard(event));
     else{
       const card=el('article',undefined,'event-card');card.append(el('p',groupTitle(group.id).toUpperCase(),'eyebrow'),el('h2',groupTitle(group.id)),el('p','Meeting dates and times will be announced soon.'),el('p','RSVP enrollment is not open yet.','badge'));section.append(card);
     }
-    columns.get(group.period).append(section);
+    list.append(section);
   }
   for(const event of shown.filter(event=>!eventGroup(event)))list.append(eventCard(event));
 }

@@ -160,19 +160,20 @@ test('four Hope & Healing groups preserve legacy evening reservations and filter
  assert.deepEqual([legacy1,legacy2,afternoon].filter(e=>matchesSessionFilter(e,'group3')).map(e=>e.id),['original-one']);
 });
 
-test('four-group layout puts afternoons left, evenings right, and keeps unconfigured cards closed',async()=>{
+test('four-group rows preserve reservations and keep pending Group 4 closed until enabled',async()=>{
  const helpers=await import('../assets/js/session-groups.js');
  const source=await readFile(new URL('../assets/js/schedule.js',import.meta.url),'utf8');
  const render=source.slice(source.indexOf('function render(){'),source.indexOf('if(backendReady)onValue'));
  function el(tag,text,cls){return {tag,text,cls,dataset:{},children:[],append(...items){this.children.push(...items)},replaceChildren(){this.children=[]},setAttribute(){}};}
  const list=el('div'),notice={},document={querySelector(){return null},querySelectorAll(){return []}};
- const events=[{id:'original',name:'Evening Session Group 3',session:'evening',rsvpOpen:true}];
+ const events=[{id:'original',name:'Evening Session Group 3',session:'evening',rsvpOpen:true},{id:'pending',name:'Evening Session Group 4',session:'evening',rsvpOpen:false}];
  const selected=[];
  function check(filter){Function('events','filter','list','notice','document','el','eventTime','action','openRsvp',...Object.keys(helpers),render+';render();')(events,filter,list,notice,document,el,()=>'',(label,handler)=>({tag:'button',handler}),e=>selected.push(e.id),...Object.values(helpers));}
- check('all');assert.deepEqual(list.children.map(c=>c.dataset.period),['afternoon','evening']);
- assert.deepEqual(list.children[0].children.map(g=>g.dataset.group),['group1','group2']);
- assert.deepEqual(list.children[1].children.map(g=>g.dataset.group),['group3','group4']);
- for(const group of list.children[0].children)assert.equal(group.children[0].children.filter(n=>n.tag==='button').length,0);
- list.children[1].children[0].children[0].children.find(n=>n.tag==='button').handler();assert.deepEqual(selected,['original']);
- check('group4');assert.equal(list.children.length,1);assert.equal(list.children[0].dataset.period,'evening');assert.equal(list.children[0].children[0].dataset.group,'group4');
+ check('all');assert.deepEqual(list.children.map(group=>group.dataset.group),['group1','group2','group3','group4']);
+ for(const group of [list.children[0],list.children[1],list.children[3]])assert.equal(group.children[0].children.filter(n=>n.tag==='button').length,0);
+ list.children[2].children[0].children.find(n=>n.tag==='button').handler();assert.deepEqual(selected,['original']);
+ check('group4');assert.equal(list.children.length,1);assert.equal(list.children[0].dataset.group,'group4');
+ assert.ok(list.children[0].children[0].children.some(n=>n.text==='Meeting dates and times will be announced soon.'));
+ assert.ok(list.children[0].children[0].children.some(n=>n.text==='RSVP enrollment is not open yet.'));
+ events[1].rsvpOpen=true;check('group4');list.children[0].children[0].children.find(n=>n.tag==='button').handler();assert.deepEqual(selected,['original','pending']);
 });
