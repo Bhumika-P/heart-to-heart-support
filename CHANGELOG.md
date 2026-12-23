@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.32 — 2026-12-23
+
+- Display the four group boxes side by side on desktop, with two columns on tablets and one on phones.
+- Keep RSVP buttons within the narrower cards.
+
 ## 1.5.31 — 2026-12-23
 
 - Arrange Groups 1–4 in four stacked rows.
