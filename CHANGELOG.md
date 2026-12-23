@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.33 — 2026-12-23
+
+- Rename the Create a Session form label from Session to Group Number.
+
 ## 1.5.32 — 2026-12-23
 
 - Display the four group boxes side by side on desktop, with two columns on tablets and one on phones.
