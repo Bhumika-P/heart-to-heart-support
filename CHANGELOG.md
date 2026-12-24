@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.45 — 2026-12-23
+
+- Update home session cards with afternoon and evening healing descriptions.
+- Link Join Afternoon Session to the Group Sessions page.
+
 ## 1.5.44 — 2026-12-23
 
 - Reduce the gap below sponsorship assistance and above required books on the sessions page.
