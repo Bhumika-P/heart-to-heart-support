@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.38 — 2026-12-23
+
+- Set the home page introduction to the requested four lines.
+
 ## 1.5.37 — 2026-12-23
 
 - Set the requested three-line Understand and four-line Heal home page text.
