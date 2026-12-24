@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.40 — 2026-12-23
+
+- Add space above and below the home welcome heading.
+- Clarify group stages and place registered-group guidance on its own line.
+
 ## 1.5.39 — 2026-12-23
 
 - Update the welcome heading and home introduction line break.
