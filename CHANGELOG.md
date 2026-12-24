@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.41 — 2026-12-23
+
+- Change the sessions introduction to “Each group is at a different stage of the healing journey.”
+
 ## 1.5.40 — 2026-12-23
 
 - Add space above and below the home welcome heading.
