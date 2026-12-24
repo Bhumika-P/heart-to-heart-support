@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.39 — 2026-12-23
+
+- Update the welcome heading and home introduction line break.
+- Explain registered group attendance and healing stages on the sessions page.
+
 ## 1.5.38 — 2026-12-23
 
 - Set the home page introduction to the requested four lines.
