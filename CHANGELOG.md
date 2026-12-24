@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.47 — 2026-12-23
+
+- Remove the identical-teachings line beside Group Sessions on the home page.
+
 ## 1.5.46 — 2026-12-23
 
 - Rename home card buttons to Join Afternoon Group and Join Evening Group.
