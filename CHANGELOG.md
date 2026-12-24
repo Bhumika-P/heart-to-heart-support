@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.46 — 2026-12-23
+
+- Rename home card buttons to Join Afternoon Group and Join Evening Group.
+- Correct the afternoon description and keep general upcoming-date guidance instead of specific evening dates.
+
 ## 1.5.45 — 2026-12-23
 
 - Update home session cards with afternoon and evening healing descriptions.

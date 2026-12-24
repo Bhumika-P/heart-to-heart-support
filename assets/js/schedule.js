@@ -6,7 +6,6 @@ let events=[],filter=new URLSearchParams(location.search).get('session')||'all';
 if(form)form.querySelector('[data-form-fields]').disabled=!backendReady;
 if(!['all','morning','evening',...sessionGroups.map(group=>group.id)].includes(filter))filter='all';
 function render(){
-  for(const kind of ['morning','evening']){const upcoming=events.find(e=>e.session===kind);const next=document.querySelector(`[data-next="${kind}"]`);if(next)next.textContent=upcoming?eventTime(upcoming):'Every two weeks · See upcoming dates';}
   if(!list)return;
   document.querySelectorAll('[data-filter]').forEach(button=>{button.classList.toggle('active',button.dataset.filter===filter);button.setAttribute('aria-pressed',String(button.dataset.filter===filter));});
   const shown=events.filter(event=>matchesSessionFilter(event,filter));list.replaceChildren();notice.textContent='';
