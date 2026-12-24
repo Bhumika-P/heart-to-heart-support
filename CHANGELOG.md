@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.43 — 2026-12-23
+
+- Add more space between the HOPE & HEALING GROUPS heading and filter buttons.
+
 ## 1.5.42 — 2026-12-23
 
 - Add HOPE & HEALING GROUPS above the group filter buttons.
