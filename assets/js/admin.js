@@ -1,4 +1,5 @@
 import {auth,db,ref,get,onValue,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,call,backendReady} from './firebase-client.js';
+import {sessionDatePreview} from './session-date-time.js';
 import {el,status,errorMessage,eventTime,formData,action} from './ui.js';
 const login=document.querySelector('#login-form'),editor=document.querySelector('#event-form'),panel=document.querySelector('#admin-panel'),authPanel=document.querySelector('#auth-panel'),notice=document.querySelector('#admin-status');
 let events={},rsvps={},messages={},unsubscribers=[],selectedEvent=null,authRevision=0,rsvpView='cards',attendeeFocus;
@@ -32,15 +33,23 @@ onAuthStateChanged(auth,async user=>{
     unsubscribers.push(onValue(ref(db,'messages'),s=>{messages=s.val()||{};renderMessages();},denied));
   }catch(error){status(notice,errorMessage(error),true);}
 });
-function resetEditor(){editor.reset();editor.elements.id.value='';editor.elements.updatedAt.value='';document.querySelector('#editor-title').textContent='Create a Session';document.querySelector('#repeat-field').hidden=false;document.querySelector('#repeat-note').hidden=false;editor.elements.occurrences.disabled=false;feedback.textContent='';}
+function resetEditor(){editor.reset();editor.elements.id.value='';editor.elements.updatedAt.value='';document.querySelector('#editor-title').textContent='Create a Session';updateSessionTime();feedback.textContent='';}
+function updateSessionTime(){
+  const {sessionDate,startTime,endTime,timezone,startLocal,endLocal}=editor.elements;
+  startLocal.value=sessionDate.value&&startTime.value?`${sessionDate.value}T${startTime.value}`:'';
+  endLocal.value=sessionDate.value&&endTime.value?`${sessionDate.value}T${endTime.value}`:'';
+  endTime.setCustomValidity(startLocal.value&&endLocal.value&&endLocal.value<=startLocal.value?'Ending time must be after the starting time.':'');
+  document.querySelector('#session-time-preview').textContent=sessionDatePreview(sessionDate.value,startTime.value,endTime.value,timezone.value);
+}
+for(const name of ['sessionDate','startTime','endTime','timezone'])editor.elements[name].addEventListener('input',updateSessionTime);
 document.querySelector('#cancel-edit').addEventListener('click',resetEditor);
 editor.addEventListener('submit',async event=>{
   event.preventDefault();const button=editor.querySelector('[type=submit]');button.disabled=true;
-  const data={...formData(editor),rsvpOpen:editor.elements.rsvpOpen.checked};data.updatedAt=Number(data.updatedAt);data.occurrences=Number(data.occurrences||1);
+  const data={...formData(editor),rsvpOpen:editor.elements.rsvpOpen.checked};data.updatedAt=Number(data.updatedAt);data.occurrences=1;delete data.sessionDate;delete data.startTime;delete data.endTime;
   status(feedback,'Saving session…');
   try{const result=await call('saveEvent',data);resetEditor();status(feedback,`${result.ids.length===1?'Session':result.ids.length+' sessions'} saved.`);}catch(error){status(feedback,errorMessage(error),true);}finally{button.disabled=false;}
 });
-function editEvent(id){const event=events[id];resetEditor();for(const [key,value] of Object.entries({...event,id})){const field=editor.elements.namedItem(key);if(field){if(field.type==='checkbox')field.checked=value;else field.value=value;}}document.querySelector('#editor-title').textContent='Edit Session';document.querySelector('#repeat-field').hidden=true;document.querySelector('#repeat-note').hidden=true;editor.elements.occurrences.disabled=true;editor.scrollIntoView({behavior:'smooth',block:'start'});editor.elements.name.focus();}
+function editEvent(id){const event=events[id];resetEditor();for(const [key,value] of Object.entries({...event,id})){const field=editor.elements.namedItem(key);if(field){if(field.type==='checkbox')field.checked=value;else field.value=value;}}document.querySelector('#editor-title').textContent='Edit Session';editor.elements.sessionDate.value=event.startLocal?.slice(0,10)||'';editor.elements.startTime.value=event.startLocal?.slice(11,16)||'';editor.elements.endTime.value=event.endLocal?.slice(11,16)||'';updateSessionTime();editor.scrollIntoView({behavior:'smooth',block:'start'});editor.elements.name.focus();}
 async function deleteEvent(id){const count=Object.keys(rsvps[id]||{}).length;if(!confirm(`Delete “${events[id].name}” and its ${count} RSVP record(s)? This cannot be undone.`))return;try{await call('deleteEvent',{id});if(editor.elements.id.value===id)resetEditor();status(notice,'Session deleted.');}catch(error){status(notice,errorMessage(error),true);}}
 document.querySelector('#event-search').addEventListener('input',renderEvents);
 function renderEvents(){const container=document.querySelector('#admin-events');container.replaceChildren();const term=document.querySelector('#event-search').value.toLowerCase();const rows=Object.entries(events).filter(([,v])=>`${v.name} ${v.locationTitle}`.toLowerCase().includes(term)).sort(([,a],[,b])=>a.startAt-b.startAt);if(!rows.length){container.append(el('p','No sessions found. Create a session using the form.'));return;}for(const [id,event] of rows){const card=el('article',undefined,'admin-event'),actions=el('div',undefined,'actions');card.append(el('h3',event.name),el('p',eventTime(event)),el('p',event.locationTitle),el('p',`${event.startAt<Date.now()?'Past session · ':''}${Object.keys(rsvps[id]||{}).length>=8?'Session full · RSVPs closed':event.rsvpOpen?'RSVPs open':'RSVPs closed'} · ${Object.keys(rsvps[id]||{}).length} RSVP(s)`,'badge'));actions.append(action('Edit',()=>editEvent(id)),viewRsvpAction(id),action('Delete',()=>deleteEvent(id),'button outline danger'));card.append(actions);container.append(card);}}

@@ -177,3 +177,10 @@ test('four-group rows preserve reservations and keep pending Group 4 closed unti
  assert.ok(list.children[0].children[0].children.some(n=>n.text==='RSVP enrollment is not open yet.'));
  events[1].rsvpOpen=true;check('group4');list.children[0].children[0].children.find(n=>n.tag==='button').handler();assert.deepEqual(selected,['original','pending']);
 });
+
+test('admin date and time preview uses the selected timezone and seasonal abbreviation', async()=>{
+  const {sessionDatePreview}=await import('../assets/js/session-date-time.js');
+  assert.equal(sessionDatePreview('2027-01-08','18:30','20:30','America/Chicago'),'Friday, January 8, 2027 · 6:30 PM – 8:30 PM CST');
+  assert.equal(sessionDatePreview('2027-07-09','18:30','20:30','America/Chicago'),'Friday, July 9, 2027 · 6:30 PM – 8:30 PM CDT');
+  assert.equal(sessionDatePreview('','','','America/Chicago'),'Choose a date, starting time, and ending time.');
+});

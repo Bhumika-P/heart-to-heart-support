@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.34 — 2026-12-23
+
+- Show Evening Session Group 3 in the Group Number selector.
+- Combine session date and start/end times with a live timezone preview.
+- Remove recurring-session creation controls.
+
 ## 1.5.33 — 2026-12-23
 
 - Rename the Create a Session form label from Session to Group Number.
