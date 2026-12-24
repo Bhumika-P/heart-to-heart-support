@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.37 — 2026-12-23
+
+- Set the requested three-line Understand and four-line Heal home page text.
+
 ## 1.5.36 — 2026-12-23
 
 - Update home page audience, welcome, encouragement, and healing goals.
