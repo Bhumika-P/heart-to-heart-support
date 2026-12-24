@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.48 — 2026-12-23
+
+- Move the upcoming-meeting email subscription box directly above the reassurance box.
+
 ## 1.5.47 — 2026-12-23
 
 - Remove the identical-teachings line beside Group Sessions on the home page.

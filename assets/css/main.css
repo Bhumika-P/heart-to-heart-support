@@ -143,3 +143,5 @@ fieldset:disabled{opacity:.7}
 .groups-filter-heading{margin-bottom:32px}
 
 .session-fees + .section-space{padding-top:18px}
+
+#events-list + .event-subscribe{margin-bottom:28px}
