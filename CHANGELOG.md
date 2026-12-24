@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.42 — 2026-12-23
+
+- Add HOPE & HEALING GROUPS above the group filter buttons.
+
 ## 1.5.41 — 2026-12-23
 
 - Change the sessions introduction to “Each group is at a different stage of the healing journey.”
