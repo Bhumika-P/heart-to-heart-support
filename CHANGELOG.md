@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.35 — 2026-12-23
+
+- Keep starting and ending time controls on the same line.
+- Update FAQ audience, required materials, group guidance, and meeting wording.
+- Link the RSVP instructions to Group Sessions.
+
 ## 1.5.34 — 2026-12-23
 
 - Show Evening Session Group 3 in the Group Number selector.
