@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.36 — 2026-12-23
+
+- Update home page audience, welcome, encouragement, and healing goals.
+- Rename home page session buttons to Join a Group Session.
+- Clarify FAQ audience and schedule updates, and add a contact button.
+
 ## 1.5.35 — 2026-12-23
 
 - Keep starting and ending time controls on the same line.
