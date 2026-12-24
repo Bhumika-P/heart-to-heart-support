@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.44 — 2026-12-23
+
+- Reduce the gap below sponsorship assistance and above required books on the sessions page.
+
 ## 1.5.43 — 2026-12-23
 
 - Add more space between the HOPE & HEALING GROUPS heading and filter buttons.

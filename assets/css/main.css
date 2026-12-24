@@ -141,3 +141,5 @@ fieldset:disabled{opacity:.7}
 .session-time-pair{display:flex;align-items:center;gap:10px;flex:2;min-width:0}.session-time-pair label{min-width:0}.session-time-pair input{min-width:0;width:100%}
 
 .groups-filter-heading{margin-bottom:32px}
+
+.session-fees + .section-space{padding-top:18px}
